@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日历</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="calendar">
+  <div class="header">
+    <div class="ctrl">
+      <button class="btn" id="prev">←</button>
+      <div id="ym" style="font-size:30px;">2027年</div>
+      <button class="btn" id="next">→</button>
+    </div>
+    <button class="btn" id="backBtn" style="display:none;">返回</button>
+  </div>
+
+  <div class="year-view" id="yearView"></div>
+
+  <div class="week" id="monthWeek">
+    <div class="sun">日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="sat">六</div>
+  </div>
+
+  <div class="days" id="days"></div>
+
+  <div class="day-view" id="dayDetail">
+    <div class="gdate" id="g"></div>
+    <div class="bottom-row">
+      <div class="ldate-row" id="l"></div>
+      <div class="festival-tip" id="festivalTip"></div>
+    </div>
+    <div class="hl-box" id="hlBox"></div>
+  </div>
+</div>
+
+<script>
+// 直接内置星空背景，无需外部文件
+function initBg() {
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+
+  const stars = [];
+  for (let i = 0; i < 600; i++) {
+    stars.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2.5,
+      speed: Math.random() * 0.5 + 0.2,
+      color: `rgb(${Math.random() * 150 + 100},${Math.random() * 150 + 100},${Math.random() * 255})`
+    });
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.fillRect(0, 0, width, height);
+    stars.forEach(star => {
+      star.y += star.speed;
+      if (star.y > height) star.y = 0;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fillStyle = star.color;
+      ctx.fill();
+    });
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  });
+}
+
+// 页面加载自动运行
+window.addEventListener('DOMContentLoaded', () => {
+  initBg();
+});
+</script>
+
+<script src="lunar-gz.js"></script>
+<script src="festival.js"></script>
+<script src="calendar-ui.js"></script>
+<script src="huangli-wnl.js"></script>
+
+</body>
+</html>
