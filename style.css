@@ -1,0 +1,294 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 动态星空背景画布样式 */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+body {
+  background: #000; /* 与星空背景融合 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+.calendar {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 670px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10; /* 确保日历在背景上方 */
+}
+
+.header {
+  background: linear-gradient(135deg, #4361ee, #6366f1);
+  color: #fff;
+  padding: 16px 20px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  padding: 12px 21px;
+  border-radius: 22px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  padding: 8px;
+  background: #f8f9fc;
+}
+
+.week div {
+  font-size: 23px;
+  color: #64748b;
+}
+
+.week .sun {
+  color: #ef4444;
+}
+
+.week .sat {
+  color: #3b82f6;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: #eee;
+}
+
+.day {
+  background: #fff;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  min-height: 60px;
+  padding: 4px;
+}
+
+.day.other {
+  color: #cbd5e1;
+}
+
+.day.today {
+  background: #46d413a6 !important;
+  color: #580edc !important;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.day.sun {
+  color: #ef4444;
+}
+
+.day.sat {
+  color: #3b82f6;
+}
+
+.greg {
+  font-size: 40px;
+}
+
+/* 日期布局：阳历 + 农历 + 节日 */
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.gdate {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.ldate-row1 {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+/* 日视图 */
+.day-view {
+  padding: 20px;
+  text-align: center;
+  display: none;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.ldate-row {
+  font-size: 28px;
+  color: #848;
+  flex: 1;
+  text-align: center;
+}
+
+.festival-tip {
+  font-size: 26px;
+  color: #d81b1b;
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gdate-center {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.festival-term-row {
+  margin-bottom: 15px;
+  color: #c72323;
+  font-weight: bold;
+}
+
+.lun {
+  font-size: 17px;
+  color: #666;
+  margin-top: 0px;
+}
+
+.gz {
+  font-size: 13px;
+  color: #7c4dff;
+  margin-top: 0px;
+  white-space: nowrap;
+}
+
+.festival {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 11px;
+  color: #f97316;
+}
+
+.term {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: 11px;
+  color: #10b983;
+}
+
+.hl-box {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f8f9fc;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.hl-title {
+  font-weight: bold;
+  color: #4361ee;
+  margin-bottom: 28px;
+}
+
+.hl-line {
+  display: flex;
+  margin: 4px 0;
+}
+
+.hl-label {
+  width: 60px;
+  color: #666;
+}
+
+.hl-content {
+  flex: 1;
+  color: #333;
+}
+
+.year-view {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 15px;
+  display: none;
+}
+
+.year-month {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.year-month-title {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #4361ee;
+}
+
+.year-month-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  font-size: 9px;
+}
+
+.year-month-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  font-size: 11px;
+}
